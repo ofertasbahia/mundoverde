@@ -7,7 +7,7 @@
 <meta name="description" content="Catálogo exclusivo da farmacêutica Luise Antunes com a Mundo Verde: suplementos com preço de collab e 5% de desconto no pedido.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Seleção da Luise · Mundo Verde x Dra. Luise Antunes">
-<meta property="og:description" content="Suplementos que a Luise indica, com Vitafor e Essential a 20% OFF, com preço de collab e 5% de desconto. Entrega grátis acima de R$ 300.">
+<meta property="og:description" content="Suplementos que a Luise indica, com preços exclusivos, com preço de collab e 5% de desconto. Entrega grátis acima de R$ 300.">
 <meta property="og:url" content="https://ofertasbahia.github.io/mundoverde/luise/">
 <meta property="og:image" content="https://ofertasbahia.github.io/mundoverde/luise/og-luise.jpg">
 <meta property="og:image:width" content="1200">
@@ -220,7 +220,7 @@ label.f input,label.f textarea{background:#fff;border:1px solid #cfded4;border-r
     <div>
       <div class="eyebrow">Collab Mundo Verde × Dra. Luise Antunes</div>
       <h1 class="disp">Seleção da <em>Luise</em></h1>
-      <p class="lead">Catálogo exclusivo para pacientes e seguidores da farmacêutica Luise Antunes, com os suplementos que ela indica para emagrecimento e hipertrofia. Linhas Vitafor e Essential com 20% OFF, preço de collab nos demais itens e mais 5% de desconto no pedido, em qualquer forma de pagamento.</p>
+      <p class="lead">Catálogo exclusivo para pacientes e seguidores da farmacêutica Luise Antunes, com os suplementos que ela indica para emagrecimento e hipertrofia. Itens escolhidos com preços exclusivos e mais 5% de desconto no pedido, em qualquer forma de pagamento.</p>
       <ul class="perks">
         <li><b>5% OFF</b> em qualquer forma de pagamento</li>
         <li>Entrega grátis acima de <b>R$ 300</b></li>
@@ -287,9 +287,9 @@ label.f input,label.f textarea{background:#fff;border:1px solid #cfded4;border-r
     var stock=p.var.reduce(function(a,v){return a+v.estoque},0);
     var first=0;for(var fi=0;fi<p.var.length;fi++){if(p.var[fi].estoque>0){first=fi;break}}
     var opts=p.var.length>1?'<label class="sr" style="display:contents"><select class="flav" id="f_'+p.id+'" aria-label="Sabor de '+esc(p.nome)+'">'+p.var.map(function(v,i){return '<option value="'+i+'"'+(i===first?' selected':'')+(v.estoque>0?'':' disabled')+'>'+esc(v.sabor)+(v.estoque>0?'':' (esgotado)')+'</option>'}).join("")+'</select></label>':'';
-    return '<article class="card"><div class="well">'+thumb(p)+(p.id==='vcoffee'?'<span class="tag deal">Menor preço</span>':p.hero?'<span class="tag">Escolha da Luise</span>':(p.de>p.preco&&p.off?'<span class="tag deal">20% OFF</span>':''))+(stock<=3?'<span class="tag low">Últimas unidades</span>':'')+'</div>'+
+    return '<article class="card"><div class="well">'+thumb(p)+(p.id==='vcoffee'?'<span class="tag deal">Menor preço</span>':p.hero?'<span class="tag">Escolha da Luise</span>':'')+(stock<=3?'<span class="tag low">Últimas unidades</span>':'')+'</div>'+
       '<div class="body"><div class="brand">'+esc(p.marca)+'</div><h3 class="name">'+esc(p.nome)+'</h3><p class="desc">'+esc(p.desc)+'</p>'+opts+
-      '<div class="price">'+(p.de>p.preco?'<span class="was">Na loja <s>'+brl(p.de)+'</s></span>':'<span class="was">Mesmo preço da loja</span>')+'<span class="now">'+brl(p.preco)+'</span><span class="pix">'+brl(p.preco*(1-CFG.desconto))+' com 5% OFF no pedido</span></div>'+
+      '<div class="price">'+(p.de>p.preco?'<span class="was">Na loja <s>'+brl(p.de)+'</s></span>':'')+'<span class="now">'+brl(p.preco)+'</span><span class="pix">'+brl(p.preco*(1-CFG.desconto))+' com 5% OFF no pedido</span></div>'+
       (stock>0?'<button class="add" type="button" data-add="'+p.id+'">Adicionar</button>':'<button class="add" type="button" disabled style="background:#d9e2dc;color:#6b7c71">Esgotado</button>')+'</div></article>';
   }
   function renderTabs(){
